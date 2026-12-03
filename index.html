@@ -36,6 +36,9 @@
 
 	main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 32px; }
 
+	.intro { display: flex; align-items: center; gap: 22px; margin-bottom: 4px; }
+	.portrait { flex: none; width: 124px; height: 124px; border-radius: 22px; border: 4px solid var(--paper); background: var(--mauve-tint); box-shadow: 0 6px 16px rgba(31,42,68,.22); transform: rotate(-3deg); object-fit: cover; }
+	.intro h1 { margin-bottom: 0; }
 	.eyebrow { margin: 0 0 8px; color: var(--plum); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 	h1 { margin: 0 0 10px; color: var(--night); font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
 	h1::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 14px; border-radius: 2px; background: var(--plum); }
@@ -72,6 +75,8 @@
 	.note { margin: 18px 0 0; max-width: 30rem; padding: 10px 14px; background: var(--plum-tint); border-left: 4px solid var(--plum); border-radius: 0 8px 8px 0; color: #7a2c1b; font-size: .82rem; line-height: 1.5; }
 
 	@media (max-width: 860px) {
+		.portrait { width: 96px; height: 96px; border-radius: 18px; }
+		.intro { gap: 16px; }
 		html, body { height: auto; }
 		main { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px; }
 	}
@@ -83,8 +88,13 @@
 
 <main>
 	<section aria-labelledby="name">
-		<p class="eyebrow">Web Production Manager</p>
-		<h1 id="name">Chelsey Hartman</h1>
+		<div class="intro">
+			<img class="portrait" src="images/portrait.jpg" width="124" height="124" alt="Chelsey peeking into the bottom of the frame while her gray cat watches from a quilted bed.">
+			<div>
+				<p class="eyebrow">Web Production Manager</p>
+				<h1 id="name">Chelsey Hartman</h1>
+			</div>
+		</div>
 		<p class="lead">Microsites I designed and coded, and documentation I've written.</p>
 		<p class="about">I design and code responsive microsites for events and education programs, using HTML, CSS, JavaScript, and Bootstrap.</p>
 		<ul class="skills" aria-label="Skills">
