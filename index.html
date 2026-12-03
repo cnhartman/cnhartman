@@ -62,15 +62,18 @@
 	.chips li { padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .7rem; font-weight: 500; }
 	.go { color: var(--plum); font-size: 1.3rem; font-weight: 600; }
 
-	footer { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; width: 100%; max-width: 1080px; margin: 0 auto; padding: 12px 32px 16px; border-top: 1px solid var(--sand); color: var(--muted); font-size: .76rem; line-height: 1.45; }
-	footer .note { flex: 1 1 380px; margin: 0; }
-	footer .links { white-space: nowrap; }
+	.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 0; }
+	.btn { display: inline-flex; align-items: center; padding: 7px 18px; border: 2px solid var(--plum); border-radius: 999px; background: var(--plum); color: #fff; font-size: .88rem; font-weight: 600; text-decoration: none; transition: background .15s, color .15s; }
+	.btn:hover, .btn:focus-visible { background: transparent; color: var(--plum); }
+	.btn.alt { background: transparent; color: var(--plum); }
+	.btn.alt:hover, .btn.alt:focus-visible { background: var(--plum); color: #fff; }
+	.btn:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
+	.src { font-size: .84rem; }
+	.note { margin: 18px 0 0; max-width: 30rem; padding: 10px 14px; background: var(--plum-tint); border-left: 4px solid var(--plum); border-radius: 0 8px 8px 0; color: #4a1c42; font-size: .82rem; line-height: 1.5; }
 
 	@media (max-width: 860px) {
 		html, body { height: auto; }
 		main { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px; }
-		footer { padding: 12px 20px 20px; }
-		footer .links { white-space: normal; }
 	}
 	@media (prefers-reduced-motion: reduce) { a.card, a.card:hover { transition: none; } }
 </style>
@@ -80,7 +83,7 @@
 
 <main>
 	<section aria-labelledby="name">
-		<p class="eyebrow">Portfolio</p>
+		<p class="eyebrow">Web Production Manager</p>
 		<h1 id="name">Chelsey Hartman</h1>
 		<p class="lead">Microsites I designed and coded, and documentation I've written.</p>
 		<p class="about">I design and code responsive microsites for events and education programs, using HTML, CSS, JavaScript, and Bootstrap.</p>
@@ -91,6 +94,13 @@
 			<li>Bootstrap</li>
 			<li>Technical writing</li>
 		</ul>
+		<div class="contact">
+			<a class="btn" href="https://www.linkedin.com/in/cnhartman/">LinkedIn</a>
+			<a class="btn alt" href="https://github.com/cnhartman">GitHub</a>
+			<a class="src" href="https://github.com/cnhartman/cnhartman">View source</a>
+		</div>
+		<!-- To add email: <a class="btn alt" href="mailto:you@example.com">Email</a> -->
+		<p class="note"><strong>About these samples:</strong> client names, logos, faculty names and photos, venue details, and contact information have been replaced with placeholders, and forms are non-functional demos.</p>
 	</section>
 
 	<section class="work" aria-labelledby="work-title">
@@ -125,10 +135,5 @@
 	</section>
 </main>
 
-<footer>
-	<p class="note">Samples of past work. Client names, logos, faculty names and photos, venue details, and contact information have been replaced with placeholders; forms are non-functional demos.</p>
-	<span class="links"><a href="https://github.com/cnhartman">GitHub: cnhartman</a> &middot; <a href="https://github.com/cnhartman/cnhartman">View source</a></span>
-	<!-- To add email: <span class="links"><a href="mailto:you@example.com">you@example.com</a></span> -->
-</footer>
 </body>
 </html>
