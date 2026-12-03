@@ -6,144 +6,139 @@
 <title>Chelsey Hartman | Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 	:root {
-		color-scheme: light;
-		--night: #1f2a44;
-		--plum: #b94a33;
-		--taupe: #3b4a6b;
-		--mauve: #7c8aa5;
-		--sand: #e5ddd0;
-		--bg: #f8f4ed;
-		--paper: #fffdf9;
-		--ink: #232a3a;
-		--muted: #4f586b;
-		--line: #e6dfd3;
-		--plum-tint: #fbe9e3;
-		--mauve-tint: #e8edf4;
-		--taupe-tint: #e4e8f0;
-		--link: #a63f2a;
-	}
+			color-scheme: light;
+			--bg: #f5f1f4;
+			--text: #1a0f17;
+			--muted: #5f4d4a;
+			--panel: #ffffff;
+			--link: #5e2750;
+
+			/* Haunted Forest palette */
+			--night: #1a0f17;  --night-tint: #e9e3e7;  --night-ink: #1a0f17;
+			--plum: #5e2750;   --plum-tint: #f1e3ed;   --plum-ink: #5e2750;
+			--mauve: #a08e9c;  --mauve-tint: #eee8ed;  --mauve-ink: #4e3f4b;
+			--taupe: #5f4d4a;  --taupe-tint: #eee7e5;  --taupe-ink: #5f4d4a;
+			--highlight: #dcc0d4;
+		}
 	* { box-sizing: border-box; }
-	html, body { height: 100%; }
-	body { margin: 0; display: flex; flex-direction: column; color: var(--ink); background: var(--bg); font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 15px; line-height: 1.55; }
-	a { color: var(--link); text-underline-offset: 3px; }
-	a:hover { color: var(--night); }
-	h1, h2, h3 { font-family: "Lora", Georgia, "Times New Roman", serif; }
-
-	.bar { flex: none; height: 6px; background: linear-gradient(90deg, var(--plum) 0 25%, var(--mauve) 25% 50%, var(--taupe) 50% 75%, var(--sand) 75% 100%); }
-
-	main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 32px; }
-
-	.intro { display: flex; align-items: center; gap: 22px; margin-bottom: 4px; }
-	.portrait { flex: none; width: 124px; height: 124px; border-radius: 22px; border: 4px solid var(--paper); background: var(--mauve-tint); box-shadow: 0 6px 16px rgba(31,42,68,.22); transform: rotate(-3deg); object-fit: cover; }
-	.intro h1 { margin-bottom: 0; }
-	.eyebrow { margin: 0 0 8px; color: var(--plum); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-	h1 { margin: 0 0 10px; color: var(--night); font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
-	h1::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 14px; border-radius: 2px; background: var(--plum); }
-	.lead { margin: 14px 0 10px; color: var(--ink); font-size: 1.05rem; }
-	.about { margin: 0 0 18px; max-width: 30rem; color: var(--muted); }
-	.skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-	.skills li { padding: 1px 12px; border-radius: 999px; font-size: .78rem; font-weight: 500; }
-	.skills li:nth-child(3n+1) { background: var(--plum-tint); color: var(--plum); }
-	.skills li:nth-child(3n+2) { background: var(--mauve-tint); color: #3a4660; }
-	.skills li:nth-child(3n)   { background: var(--taupe-tint); color: var(--taupe); }
-
-	.work { display: grid; gap: 12px; }
-	.work h2 { margin: 0 0 2px; color: var(--muted); font-family: "Inter", sans-serif; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-	a.card { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; padding: 14px 18px 14px 16px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; box-shadow: 0 1px 2px rgba(60,40,30,.06); text-decoration: none; transition: transform .15s, box-shadow .15s; }
-	a.card:nth-of-type(1) { --accent: var(--plum);  --tint: var(--plum-tint);  --ink2: var(--plum); }
-	a.card:nth-of-type(2) { --accent: var(--mauve); --tint: var(--mauve-tint); --ink2: #3a4660; }
-	a.card:nth-of-type(3) { --accent: var(--taupe); --tint: var(--taupe-tint); --ink2: var(--taupe); }
-	a.card:hover, a.card:focus-visible { transform: translateX(3px); box-shadow: 0 8px 20px rgba(60,40,30,.12); }
-	a.card:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
-	.tag { display: inline-block; margin-bottom: 3px; padding: 0 8px; border-radius: 4px; background: var(--tint); color: var(--ink2); font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-	a.card h3 { margin: 0 0 2px; color: var(--night); font-size: 1rem; line-height: 1.3; font-weight: 600; }
-	a.card p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.45; }
-	.chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
-	.chips li { padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .7rem; font-weight: 500; }
-	.go { color: var(--plum); font-size: 1.3rem; font-weight: 600; }
-
-	.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 0; }
-	.btn { display: inline-flex; align-items: center; padding: 7px 18px; border: 2px solid var(--plum); border-radius: 999px; background: var(--plum); color: #fff; font-size: .88rem; font-weight: 600; text-decoration: none; transition: background .15s, color .15s; }
-	.btn:hover, .btn:focus-visible { background: transparent; color: var(--plum); }
-	.btn.alt { background: transparent; color: var(--plum); }
-	.btn.alt:hover, .btn.alt:focus-visible { background: var(--plum); color: #fff; }
-	.btn:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
-	.src { font-size: .84rem; }
-	.note { margin: 18px 0 0; max-width: 30rem; padding: 10px 14px; background: var(--plum-tint); border-left: 4px solid var(--plum); border-radius: 0 8px 8px 0; color: #7a2c1b; font-size: .82rem; line-height: 1.5; }
-
-	@media (max-width: 860px) {
-		.portrait { width: 96px; height: 96px; border-radius: 18px; }
-		.intro { gap: 16px; }
-		html, body { height: auto; }
-		main { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px; }
+	body {
+		font-family: "Nunito", ui-rounded, "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, sans-serif;
+		margin: 0; color: var(--text); line-height: 1.6; background-color: var(--bg);
 	}
-	@media (prefers-reduced-motion: reduce) { a.card, a.card:hover { transition: none; } }
+	a { color: var(--link); font-weight: 700; }
+
+	.hero, main { max-width: 960px; margin: 0 auto; }
+	.hero { padding: 48px 20px 24px; }
+	.hero h1 { margin: 0 0 8px; font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 800; line-height: 1.15; color: var(--night); }
+	.hero h1 .name { background: linear-gradient(transparent 62%, var(--highlight) 62%); padding: 0 4px; }
+	.wave { display: inline-block; transform-origin: 70% 70%; }
+	.hero .lead { margin: 0 0 20px; font-size: 1.15rem; max-width: 40rem; color: var(--muted); }
+	.skills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+	.skills li { padding: 4px 14px; border-radius: 999px; font-size: .88rem; font-weight: 700; }
+	.skills li:nth-child(1) { background: var(--night-tint); color: var(--night-ink); }
+	.skills li:nth-child(2) { background: var(--plum-tint); color: var(--plum-ink); }
+	.skills li:nth-child(3) { background: var(--mauve-tint); color: var(--mauve-ink); }
+	.skills li:nth-child(4) { background: var(--taupe-tint); color: var(--taupe-ink); }
+	.skills li:nth-child(5) { background: var(--night-tint); color: var(--night-ink); }
+
+	main { padding: 0 20px 56px; }
+
+	/* About */
+	.about { margin: 8px 0 44px; padding: 20px 24px; background: var(--panel); border: 3px dashed var(--mauve); border-radius: 24px; }
+	.about h2 { margin: 0 0 6px; font-size: 1.15rem; color: var(--mauve-ink); }
+	.about p { margin: 0; }
+
+	h2.section { margin: 0 0 18px; font-size: 1.5rem; font-weight: 800; color: var(--night); }
+	h2.section::after { content: ""; display: block; width: 72px; height: 6px; margin-top: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--plum), var(--mauve), var(--taupe)); }
+
+	/* Cards */
+	.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+	a.card { display: flex; flex-direction: column; padding: 22px; background: var(--panel); border: 3px solid var(--accent); border-radius: 24px; box-shadow: 6px 6px 0 var(--accent); text-decoration: none; color: inherit; font-weight: 400; transition: transform .18s, box-shadow .18s; }
+	a.card:hover, a.card:focus-visible { transform: translate(-2px, -3px) rotate(-0.6deg); box-shadow: 9px 10px 0 var(--accent); }
+	a.card:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+	a.card.plum { --accent: var(--plum); --tint: var(--plum-tint); --ink: var(--plum-ink); }
+	a.card.mauve { --accent: var(--mauve); --tint: var(--mauve-tint); --ink: var(--mauve-ink); }
+	a.card.taupe { --accent: var(--taupe); --tint: var(--taupe-tint); --ink: var(--taupe-ink); }
+	.icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 10px; border-radius: 50%; background: var(--tint); border: 3px solid var(--accent); font-size: 1.6rem; }
+	.tag { align-self: flex-start; margin-bottom: 8px; padding: 2px 12px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+	a.card h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 800; line-height: 1.3; color: var(--night); }
+	a.card p { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
+	.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 14px; padding: 0; list-style: none; }
+	.chips li { padding: 2px 10px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: .78rem; font-weight: 700; }
+	.go { font-weight: 800; color: var(--ink); font-size: .95rem; }
+	a.card:hover .go { text-decoration: underline; }
+
+	.note { margin: 40px 0 0; padding: 14px 18px; background: var(--plum); border-radius: 18px; font-size: .9rem; color: #f8eef5; }
+
+	footer { margin-top: 36px; padding-top: 20px; border-top: 4px dotted var(--mauve); }
+	footer h2 { margin: 0 0 6px; font-size: 1.1rem; color: var(--plum-ink); }
+	footer p { margin: 0; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.wave { animation: wave 2.2s ease-in-out 1s 2; }
+		@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		a.card, a.card:hover { transition: none; transform: none; }
+	}
 </style>
 </head>
 <body>
-<div class="bar" aria-hidden="true"></div>
-
+<header class="hero">
+	<h1>Hi, I'm <span class="name">Chelsey</span> <span class="wave" aria-hidden="true">👋</span></h1>
+	<p class="lead">Here are some microsites I designed and coded, and documentation I've written.</p>
+	<ul class="skills" aria-label="Skills">
+		<li>HTML</li>
+		<li>CSS</li>
+		<li>JavaScript</li>
+		<li>Bootstrap</li>
+		<li>Technical writing</li>
+	</ul>
+</header>
 <main>
-	<section aria-labelledby="name">
-		<div class="intro">
-			<img class="portrait" src="images/portrait.jpg" width="124" height="124" alt="Chelsey peeking into the bottom of the frame while her gray cat watches from a quilted bed.">
-			<div>
-				<p class="eyebrow">Web Production Manager</p>
-				<h1 id="name">Chelsey Hartman</h1>
-			</div>
-		</div>
-		<p class="lead">Microsites I designed and coded, and documentation I've written.</p>
-		<p class="about">I design and code responsive microsites for events and education programs, using HTML, CSS, JavaScript, and Bootstrap.</p>
-		<ul class="skills" aria-label="Skills">
-			<li>HTML</li>
-			<li>CSS</li>
-			<li>JavaScript</li>
-			<li>Bootstrap</li>
-			<li>Technical writing</li>
-		</ul>
-		<div class="contact">
-			<a class="btn" href="https://www.linkedin.com/in/cnhartman/">LinkedIn</a>
-			<a class="btn alt" href="https://github.com/cnhartman">GitHub</a>
-			<a class="src" href="https://github.com/cnhartman/cnhartman">View source</a>
-		</div>
-		<!-- To add email: <a class="btn alt" href="mailto:you@example.com">Email</a> -->
-		<p class="note"><strong>About these samples:</strong> client names, logos, faculty names and photos, venue details, and contact information have been replaced with placeholders, and forms are non-functional demos.</p>
+	<section class="about" aria-labelledby="about-title">
+		<h2 id="about-title">✨ About</h2>
+		<p>I design and code responsive microsites for events and education programs, using HTML, CSS, JavaScript, and Bootstrap.</p>
 	</section>
 
-	<section class="work" aria-labelledby="work-title">
-		<h2 id="work-title">Selected work</h2>
-		<a class="card" href="ddho/">
-			<span>
-				<span class="tag">Microsite</span>
-				<h3>Debates and Didactics in Hematology and Oncology</h3>
-				<p>Conference microsite with tabbed content, faculty, agenda, and accommodations.</p>
-				<ul class="chips"><li>Bootstrap 4</li><li>jQuery</li><li>Responsive</li></ul>
-			</span>
-			<span class="go" aria-hidden="true">&rarr;</span>
+	<h2 class="section">Selected work</h2>
+	<div class="grid">
+		<a class="card plum" href="ddho/">
+			<span class="icon" aria-hidden="true">🗓️</span>
+			<span class="tag">Microsite</span>
+			<h3>Debates and Didactics in Hematology and Oncology</h3>
+			<p>Conference microsite with tabbed content, faculty, agenda, and accommodations.</p>
+			<ul class="chips"><li>Bootstrap 4</li><li>jQuery</li><li>Responsive</li></ul>
+			<span class="go">Take a look &rarr;</span>
 		</a>
-		<a class="card" href="yif/">
-			<span>
-				<span class="tag">Microsite</span>
-				<h3>Young Investigators Forum</h3>
-				<p>Event microsite with countdown, faculty profiles, winners from previous years, and modals.</p>
-				<ul class="chips"><li>Countdown timer</li><li>Modals</li><li>Responsive</li></ul>
-			</span>
-			<span class="go" aria-hidden="true">&rarr;</span>
+		<a class="card mauve" href="yif/">
+			<span class="icon" aria-hidden="true">⏳</span>
+			<span class="tag">Microsite</span>
+			<h3>Young Investigators Forum</h3>
+			<p>Event microsite with countdown, faculty profiles, winners from previous years, and modals.</p>
+			<ul class="chips"><li>Countdown timer</li><li>Modals</li><li>Responsive</li></ul>
+			<span class="go">Take a look &rarr;</span>
 		</a>
-		<a class="card" href="guides/git-vscode/">
-			<span>
-				<span class="tag">Documentation</span>
-				<h3>Git and VS Code for Content Teams</h3>
-				<p>A plain-language guide to adopting Git for web content teams: setup, daily workflow, release process, and troubleshooting.</p>
-				<ul class="chips"><li>Git</li><li>GitLab</li><li>Technical writing</li></ul>
-			</span>
-			<span class="go" aria-hidden="true">&rarr;</span>
+		<a class="card taupe" href="guides/git-vscode/">
+			<span class="icon" aria-hidden="true">📘</span>
+			<span class="tag">Documentation</span>
+			<h3>Git and VS Code for Content Teams</h3>
+			<p>A plain-language guide to adopting Git for web content teams, covering setup, daily workflow, release process, and troubleshooting.</p>
+			<ul class="chips"><li>Git</li><li>GitLab</li><li>Technical writing</li></ul>
+			<span class="go">Read the guide &rarr;</span>
 		</a>
-	</section>
+	</div>
+
+	<p class="note">💡 These are samples of past work. Client names, logos, faculty names and photos, venue details, and contact information have been replaced with placeholders, and forms are non-functional demos.</p>
+
+	<footer>
+		<h2>Say hi</h2>
+		<p><a href="https://github.com/cnhartman">GitHub: cnhartman</a> &middot; <a href="https://github.com/cnhartman/cnhartman">View this site's source</a></p>
+		<!-- To add email: <p><a href="mailto:you@example.com">you@example.com</a></p> -->
+	</footer>
 </main>
-
 </body>
 </html>
