@@ -2,7 +2,7 @@
 
 Static portfolio hosted on GitHub Pages, showcasing microsites I designed and coded.
 
-**Live site:** https://cnhartman.github.io
+**Live site:** https://cnhartman.github.io/cnhartman/
 
 ## Projects
 
@@ -22,15 +22,16 @@ These are portfolio samples of past work. Client names, logos, faculty names and
 ## Structure
 
 ```
-.
-├── index.html        # landing page
+cnhartman/            # repo root, served at https://cnhartman.github.io/cnhartman/
+├── index.html        # landing page (/cnhartman/)
+├── README.md
 ├── .nojekyll         # disables Jekyll processing on GitHub Pages
-├── ddho/
+├── ddho/             # served at /cnhartman/ddho/
 │   ├── index.html
 │   ├── css/
 │   ├── cbox/
 │   └── images/
-└── yif/
+└── yif/              # served at /cnhartman/yif/
     ├── index.html
     ├── css/
     ├── js/
@@ -51,6 +52,6 @@ Then visit http://localhost:8000.
 
 ## Deployment
 
-Published from the `main` branch at the repository root via GitHub Pages. Pushing to `main` updates the site.
+Published as a GitHub Pages project site from the `main` branch at the repository root, at https://cnhartman.github.io/cnhartman/. Pushing to `main` updates the site. Use relative links (`ddho/`, not `/ddho/`) so paths keep working under the `/cnhartman/` prefix.
 
 File paths are case-sensitive on GitHub Pages, so keep file names and references exactly matched and avoid spaces in file names.
