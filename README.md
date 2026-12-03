@@ -11,6 +11,12 @@ Static portfolio hosted on GitHub Pages, showcasing microsites I designed and co
 | [`ddho/`](ddho/) | Debates and Didactics in Hematology and Oncology | Conference microsite built with Bootstrap 4: tabbed and accordion content, faculty, agenda, fee tables, and accommodations. |
 | [`yif/`](yif/) | Young Investigators Forum | Event microsite with a canvas countdown timer, faculty and past-winner modals, a colorbox gallery, and a responsive layout. |
 
+## Documentation
+
+| Project | Description |
+| --- | --- |
+| [Git and VS Code for Content Teams](guides/git-vscode/) | A plain-language guide to adopting Git for web content teams: setup, daily workflow, release process, and troubleshooting. A generalized version of a guide I wrote when rolling out Git for an online production team. Markdown source: [`docs/git-vscode-guide/`](docs/git-vscode-guide/). |
+
 ## Tech
 
 HTML5, CSS3, JavaScript, Bootstrap 4.1, jQuery 1.11, Popper.js, Colorbox, Font Awesome, and Google Fonts (Overpass). No build step.
@@ -26,6 +32,12 @@ cnhartman/            # repo root, served at https://cnhartman.github.io/cnhartm
 ├── index.html        # landing page (/cnhartman/)
 ├── README.md
 ├── .nojekyll         # disables Jekyll processing on GitHub Pages
+├── guides/
+│   └── git-vscode/   # generated HTML pages for the guide (served at /cnhartman/guides/git-vscode/)
+├── docs/
+│   └── git-vscode-guide/   # Markdown source for the guide
+├── tools/
+│   └── build-guides.py     # rebuilds guides/ from docs/ (needs pandoc)
 ├── ddho/             # served at /cnhartman/ddho/
 │   ├── index.html
 │   ├── css/
@@ -49,6 +61,16 @@ python -m http.server 8000
 ```
 
 Then visit http://localhost:8000.
+
+## Updating the guide
+
+Edit the Markdown in `docs/git-vscode-guide/`, then rebuild the HTML pages:
+
+```
+python tools/build-guides.py
+```
+
+This needs [pandoc](https://pandoc.org) installed. Commit both the Markdown and the regenerated `guides/` files.
 
 ## Deployment
 

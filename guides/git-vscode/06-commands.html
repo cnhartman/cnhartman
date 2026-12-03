@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Command Reference | Git and VS Code for Content Teams</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../">&larr; Portfolio</a>
+<span class="topbar-title">Git and VS Code for Content Teams</span>
+<a href="https://github.com/cnhartman/cnhartman/tree/main/docs/git-vscode-guide">View source</a>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Guide sections">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="01-quick-reference.html">1. Quick Reference</a></li>
+<li><a href="02-big-picture.html">2. The Big Picture: What&#x27;s Actually Happening</a></li>
+<li><a href="03-setup.html">3. One-Time Setup</a></li>
+<li><a href="04-daily-workflow.html">4. Daily Workflow</a></li>
+<li><a href="05-troubleshooting.html">5. Troubleshooting: When Things Go Wrong</a></li>
+<li><a href="06-commands.html" aria-current="page">6. Command Reference</a></li>
+<li><a href="07-using-the-web-interface.html">7. Using the GitLab Web Interface</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="command-reference">6. Command Reference</h1><table><thead><tr class="header"><th>Command</th><th>What it does</th></tr></thead><tbody><tr class="odd"><td><code>git clone &lt;url&gt;</code></td><td>Download a repository to your machine</td></tr><tr class="even"><td><code>git status</code></td><td>Show which files have been changed or staged</td></tr><tr class="odd"><td><code>git pull</code></td><td>Get the latest changes from GitLab</td></tr><tr class="even"><td><code>git add .</code></td><td>Stage all changed files for commit</td></tr><tr class="odd"><td><code>git add &lt;file&gt;</code></td><td>Stage a specific file for commit</td></tr><tr class="even"><td><code>git commit -m "msg"</code></td><td>Save staged changes with a description</td></tr><tr class="odd"><td><code>git push</code></td><td>Send your commits to GitLab</td></tr><tr class="even"><td><code>git branch</code></td><td>List all branches; your current one has a <code>*</code></td></tr><tr class="odd"><td><code>git checkout -b &lt;name&gt;</code></td><td>Create a new branch and switch to it</td></tr><tr class="even"><td><code>git checkout &lt;name&gt;</code></td><td>Switch to an existing branch</td></tr><tr class="odd"><td><code>git checkout main</code></td><td>Switch back to <code>main</code></td></tr><tr class="even"><td><code>git merge &lt;name&gt;</code></td><td>Merge a branch into your current branch</td></tr><tr class="odd"><td><code>git log</code></td><td>View commit history</td></tr><tr class="even"><td><code>git diff</code></td><td>See exact line-by-line changes</td></tr><tr class="odd"><td><code>git restore &lt;file&gt;</code></td><td>Discard unsaved changes to a file</td></tr><tr class="even"><td><code>git revert &lt;commit&gt;</code></td><td>Undo a commit without deleting history</td></tr><tr class="odd"><td><code>git stash</code></td><td>Temporarily save changes without committing</td></tr></tbody></table><h2 id="terminal-navigation">Terminal navigation</h2><table><colgroup><col style="width: 50%" /><col style="width: 50%" /></colgroup><thead><tr class="header"><th>Command</th><th>What it does</th></tr></thead><tbody><tr class="odd"><td><code>cd &lt;folder-name&gt;</code></td><td>Go to a specific folder, for example <code>cd Documents/Git/site-pages</code></td></tr><tr class="even"><td><code>cd ..</code></td><td>Go back one folder</td></tr><tr class="odd"><td><code>cd ~</code></td><td>Go to your home folder (Mac and Linux)</td></tr></tbody></table>
+
+<footer class="pager"><a class="prev" href="05-troubleshooting.html">&larr; 5. Troubleshooting: When Things Go Wrong</a><a class="next" href="07-using-the-web-interface.html">7. Using the GitLab Web Interface &rarr;</a></footer>
+</main>
+</div>
+</body>
+</html>

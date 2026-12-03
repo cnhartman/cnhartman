@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. The Big Picture: What&#x27;s Actually Happening | Git and VS Code for Content Teams</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../">&larr; Portfolio</a>
+<span class="topbar-title">Git and VS Code for Content Teams</span>
+<a href="https://github.com/cnhartman/cnhartman/tree/main/docs/git-vscode-guide">View source</a>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Guide sections">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="01-quick-reference.html">1. Quick Reference</a></li>
+<li><a href="02-big-picture.html" aria-current="page">2. The Big Picture: What&#x27;s Actually Happening</a></li>
+<li><a href="03-setup.html">3. One-Time Setup</a></li>
+<li><a href="04-daily-workflow.html">4. Daily Workflow</a></li>
+<li><a href="05-troubleshooting.html">5. Troubleshooting: When Things Go Wrong</a></li>
+<li><a href="06-commands.html">6. Command Reference</a></li>
+<li><a href="07-using-the-web-interface.html">7. Using the GitLab Web Interface</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="the-big-picture-whats-actually-happening">2. The Big Picture: What's Actually Happening</h1><p>If you can edit HTML, you already know how to do the hard part. What Git adds is a <strong>safety layer and a paper trail</strong> on top of that editing process.</p><h2 id="what-the-tools-are">What the tools are</h2><p><strong>Git</strong> is the version-control engine. It records every change to your files, who made it, and when, so any earlier version can be restored.</p><p><strong>GitLab</strong> is a website built around Git. It stores the shared copy of your project and adds code review (merge requests), deployment pipelines, and issue tracking. It can be a cloud service or self-hosted. GitHub is a similar service.</p><p><strong>VS Code</strong> (Visual Studio Code) is a free code editor from Microsoft. It's where you edit files on your own computer. It uses Git behind the scenes and gives you buttons for the common Git actions, so you don't always have to type commands.</p><p>For a quick one-line fix, the GitLab website alone is enough (see <a href="07-using-the-web-interface.html">guide 7</a>). For larger edits, work in VS Code.</p><h2 id="four-places-at-once">Four places at once</h2><p>Think of your files as living in four places:</p><pre><code>Your computer (edits)  →  Staged  →  Local save (commit)  →  GitLab (shared)</code></pre><table><colgroup><col style="width: 50%" /><col style="width: 50%" /></colgroup><thead><tr class="header"><th>Place</th><th>What it is</th></tr></thead><tbody><tr class="odd"><td>Your computer</td><td>The actual files you open and edit in VS Code</td></tr><tr class="even"><td>Staged</td><td>A "draft" of what you're about to save. You choose which changes to include</td></tr><tr class="odd"><td>Local save (commit)</td><td>A permanent snapshot on your machine, with a note describing what changed</td></tr><tr class="even"><td>GitLab</td><td>The shared server. Staging and live deployments pull from here</td></tr></tbody></table><p>Every Git command moves your work between these places in one direction. You don't need to memorize this, but it helps when something behaves unexpectedly.</p><h2 id="branches">Branches</h2><p>A <strong>branch</strong> is a separate line of work. Your edits on a branch don't affect anyone else until you merge them.</p><ul><li><code>main</code> holds what is currently live.</li><li>A <strong>feature branch</strong> is your own workspace for a day's tasks.</li><li>A <strong>release branch</strong> collects everyone's finished work for the day before it goes to staging, then live.</li></ul><p>This is what keeps two people from overwriting each other's work.</p>
+
+<footer class="pager"><a class="prev" href="01-quick-reference.html">&larr; 1. Quick Reference</a><a class="next" href="03-setup.html">3. One-Time Setup &rarr;</a></footer>
+</main>
+</div>
+</body>
+</html>

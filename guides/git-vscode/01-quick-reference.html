@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Quick Reference | Git and VS Code for Content Teams</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../">&larr; Portfolio</a>
+<span class="topbar-title">Git and VS Code for Content Teams</span>
+<a href="https://github.com/cnhartman/cnhartman/tree/main/docs/git-vscode-guide">View source</a>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Guide sections">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="01-quick-reference.html" aria-current="page">1. Quick Reference</a></li>
+<li><a href="02-big-picture.html">2. The Big Picture: What&#x27;s Actually Happening</a></li>
+<li><a href="03-setup.html">3. One-Time Setup</a></li>
+<li><a href="04-daily-workflow.html">4. Daily Workflow</a></li>
+<li><a href="05-troubleshooting.html">5. Troubleshooting: When Things Go Wrong</a></li>
+<li><a href="06-commands.html">6. Command Reference</a></li>
+<li><a href="07-using-the-web-interface.html">7. Using the GitLab Web Interface</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="quick-reference">1. Quick Reference</h1><p>The whole routine on one page. Details are in the later guides.</p><h2 id="start-of-day-everyone">🌅 Start of day (everyone)</h2><table><thead><tr class="header"><th>Step</th><th>Action</th><th>Command</th></tr></thead><tbody><tr class="odd"><td>1</td><td>Switch to the <code>main</code> branch</td><td><code>git checkout main</code></td></tr><tr class="even"><td>2</td><td>Download the latest changes</td><td><code>git pull</code></td></tr><tr class="odd"><td>3</td><td>Create your feature branch</td><td><code>git checkout -b feature/MMDDYYYY-initials</code></td></tr></tbody></table><h2 id="throughout-the-day-everyone">💻 Throughout the day (everyone)</h2><table><colgroup><col style="width: 33%" /><col style="width: 33%" /><col style="width: 33%" /></colgroup><thead><tr class="header"><th>Step</th><th>Action</th><th>Command</th></tr></thead><tbody><tr class="odd"><td>1</td><td>Select the files to include in the save (the period means "all")</td><td><code>git add .</code></td></tr><tr class="even"><td>2</td><td>Save changes locally</td><td><code>git commit -m "brief description of what changed"</code></td></tr></tbody></table><p>Commit each time you finish a task. Don't wait until the end of the day.</p><h2 id="at-the-cutoff-time-for-example-3-pm-everyone-merge-into-the-release-branch">🕒 At the cutoff time, for example 3 PM (everyone): merge into the release branch</h2><table><colgroup><col style="width: 33%" /><col style="width: 33%" /><col style="width: 33%" /></colgroup><thead><tr class="header"><th>Step</th><th>Action</th><th>Command</th></tr></thead><tbody><tr class="odd"><td>1</td><td>Upload your changes</td><td><code>git push origin feature/MMDDYYYY-initials</code></td></tr><tr class="even"><td>2</td><td>Switch to today's release branch</td><td><code>git checkout release/MMDDYYYY</code></td></tr><tr class="odd"><td>3</td><td>Download the latest release branch</td><td><code>git pull</code></td></tr><tr class="even"><td>4</td><td>Merge your feature branch into the release branch</td><td><code>git merge feature/MMDDYYYY-initials</code></td></tr><tr class="odd"><td>5</td><td>Upload the release branch</td><td><code>git push origin release/MMDDYYYY</code></td></tr></tbody></table><p>If Git reports a conflict, stop and tell the reviewer. Don't resolve it yourself.</p><h2 id="after-live-is-confirmed-reviewer-merge-the-release-into-main">✅ After live is confirmed (reviewer): merge the release into <code>main</code></h2><table><colgroup><col style="width: 33%" /><col style="width: 33%" /><col style="width: 33%" /></colgroup><thead><tr class="header"><th>Step</th><th>Action</th><th>Command</th></tr></thead><tbody><tr class="odd"><td>1</td><td>Switch to <code>main</code></td><td><code>git checkout main</code></td></tr><tr class="even"><td>2</td><td>Download the latest changes</td><td><code>git pull</code></td></tr><tr class="odd"><td>3</td><td>Merge the release branch</td><td><code>git merge release/MMDDYYYY</code></td></tr><tr class="even"><td>4</td><td>Upload <code>main</code></td><td><code>git push origin main</code></td></tr><tr class="odd"><td>5</td><td>Tell the team</td><td>"Live is confirmed. Pull the latest <code>main</code> before starting new work."</td></tr></tbody></table>
+
+<footer class="pager"><a class="prev" href="index.html">&larr; Overview</a><a class="next" href="02-big-picture.html">2. The Big Picture: What&#x27;s Actually Happening &rarr;</a></footer>
+</main>
+</div>
+</body>
+</html>

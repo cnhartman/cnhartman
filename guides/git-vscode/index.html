@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git and VS Code for Content Teams</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../">&larr; Portfolio</a>
+<span class="topbar-title">Git and VS Code for Content Teams</span>
+<a href="https://github.com/cnhartman/cnhartman/tree/main/docs/git-vscode-guide">View source</a>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Guide sections">
+<ul>
+<li><a href="index.html" aria-current="page">Overview</a></li>
+<li><a href="01-quick-reference.html">1. Quick Reference</a></li>
+<li><a href="02-big-picture.html">2. The Big Picture: What&#x27;s Actually Happening</a></li>
+<li><a href="03-setup.html">3. One-Time Setup</a></li>
+<li><a href="04-daily-workflow.html">4. Daily Workflow</a></li>
+<li><a href="05-troubleshooting.html">5. Troubleshooting: When Things Go Wrong</a></li>
+<li><a href="06-commands.html">6. Command Reference</a></li>
+<li><a href="07-using-the-web-interface.html">7. Using the GitLab Web Interface</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="git-and-vs-code-for-content-teams">Git and VS Code for Content Teams</h1><p>A plain-language guide for web content teams moving from editing files directly on a server (FTP, a CMS file editor, shared drives) to a Git-based workflow with VS Code, GitLab (or any Git host), and a staging-then-live release process.</p><p>I wrote the original version of this guide when rolling out Git for an online production team. This is a generalized version: every project name, URL, person, and internal tool has been replaced with neutral examples, so it works as a template for any team.</p><h2 id="who-its-for">Who it's for</h2><p>People who can already edit HTML and CSS but have never used version control. The guide explains what Git is doing in everyday terms, then walks through the daily routine step by step. It also covers what to do when something goes wrong, which is where most new Git users get stuck.</p><h2 id="whats-inside">What's inside</h2><table><colgroup><col style="width: 50%" /><col style="width: 50%" /></colgroup><thead><tr class="header"><th>Guide</th><th>What it covers</th></tr></thead><tbody><tr class="odd"><td><a href="01-quick-reference.html">1. Quick reference</a></td><td>The whole daily routine on one page</td></tr><tr class="even"><td><a href="02-big-picture.html">2. The big picture</a></td><td>What Git is actually doing, in plain language</td></tr><tr class="odd"><td><a href="03-setup.html">3. One-time setup</a></td><td>Access, VS Code, Git, cloning a repo, access tokens</td></tr><tr class="even"><td><a href="04-daily-workflow.html">4. Daily workflow</a></td><td>Branching, editing, committing, and merging each day, plus the reviewer's steps for staging, live, and keeping <code>main</code> current</td></tr><tr class="odd"><td><a href="05-troubleshooting.html">5. Troubleshooting</a></td><td>Undoing mistakes, conflicts, rejected pushes, stale <code>main</code></td></tr><tr class="even"><td><a href="06-commands.html">6. Command reference</a></td><td>Common Git commands and what they do</td></tr><tr class="odd"><td><a href="07-using-the-web-interface.html">7. Using the GitLab web interface</a></td><td>The same workflow without a local editor, for small edits</td></tr></tbody></table><h2 id="the-workflow-in-brief">The workflow in brief</h2><ol type="1"><li>Each person works in their own <strong>feature branch</strong> (<code>feature/MMDDYYYY-initials</code>).</li><li>At a set time each afternoon, everyone merges into one shared <strong>release branch</strong> (<code>release/MMDDYYYY</code>).</li><li>A designated <strong>reviewer</strong> resolves conflicts, pushes the release branch to <strong>staging</strong>, and checks it.</li><li>If staging looks right, the reviewer pushes to <strong>live</strong>, verifies, and <strong>immediately merges the release into <code>main</code></strong>.</li><li>Everyone pulls the fresh <code>main</code> before starting new work.</li></ol><p>The most common cause of lost content on a shared team is starting from an out-of-date <code>main</code>. Steps 4 and 5 exist to prevent that.</p><h2 id="adapting-it-for-your-team">Adapting it for your team</h2><p>This guide assumes a specific, fairly structured process. Change these to fit your team:</p><ul><li><strong>Cutoff time.</strong> The guide uses 3 PM as an example. Use whatever your team agrees on.</li><li><strong>Branch names.</strong> The <code>feature/MMDDYYYY-initials</code> and <code>release/MMDDYYYY</code> conventions are examples.</li><li><strong>Default branch.</strong> It uses <code>main</code>. If your repo uses <code>master</code>, substitute it throughout.</li><li><strong>Reviewer role.</strong> The guide has one rotating reviewer who owns conflicts and deployment. Smaller teams may not need that.</li><li><strong>Deployment.</strong> It assumes a pipeline with separate staging and live steps. Adjust for your host.</li></ul><h2 id="notes">Notes</h2><ul><li>Replace the example URLs, such as <code>https://gitlab.example.com</code>, with your own.</li><li>The guide is written for GitLab but nearly all of it applies to GitHub, with different button names. GitLab calls them merge requests; GitHub calls them pull requests.</li></ul>
+
+<footer class="pager"><a class="next" href="01-quick-reference.html">1. Quick Reference &rarr;</a></footer>
+</main>
+</div>
+</body>
+</html>

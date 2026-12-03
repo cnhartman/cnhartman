@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Using the GitLab Web Interface | Git and VS Code for Content Teams</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../">&larr; Portfolio</a>
+<span class="topbar-title">Git and VS Code for Content Teams</span>
+<a href="https://github.com/cnhartman/cnhartman/tree/main/docs/git-vscode-guide">View source</a>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Guide sections">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="01-quick-reference.html">1. Quick Reference</a></li>
+<li><a href="02-big-picture.html">2. The Big Picture: What&#x27;s Actually Happening</a></li>
+<li><a href="03-setup.html">3. One-Time Setup</a></li>
+<li><a href="04-daily-workflow.html">4. Daily Workflow</a></li>
+<li><a href="05-troubleshooting.html">5. Troubleshooting: When Things Go Wrong</a></li>
+<li><a href="06-commands.html">6. Command Reference</a></li>
+<li><a href="07-using-the-web-interface.html" aria-current="page">7. Using the GitLab Web Interface</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="using-the-gitlab-web-interface">7. Using the GitLab Web Interface</h1><p>For small edits you can work entirely in the browser, with no local setup. The branching rules are the same as in the <a href="04-daily-workflow.html">daily workflow</a>.</p><h2 id="contents">Contents</h2><ul><li><a href="#find-the-repository">Find the repository</a></li><li><a href="#create-a-feature-branch">Create a feature branch</a></li><li><a href="#create-a-release-branch">Create a release branch</a></li><li><a href="#edit-a-file-and-commit">Edit a file and commit</a></li><li><a href="#merge-the-feature-branch-into-the-release-branch">Merge the feature branch into the release branch</a></li><li><a href="#push-to-staging">Push to staging</a></li><li><a href="#push-live">Push live</a></li><li><a href="#test-files-that-only-go-to-staging">Test files that only go to staging</a></li></ul><h2 id="find-the-repository">Find the repository</h2><ol type="1"><li>Go to your Git host, for example <code>https://gitlab.example.com</code>, and log in. If you don't have a login, speak with your manager.</li><li>Click <strong>Groups</strong> to find the repositories you have access to.</li><li>Open your project by expanding the groups in order, for example <strong>Example Org → Team → Site Pages</strong>.</li><li>Open the folder for the site section you need to edit. You may need to click the folder name more than once to drill in.</li></ol><h2 id="create-a-feature-branch">Create a feature branch</h2><ol type="1"><li>Click the <strong>plus sign (+)</strong>, then <strong>New Branch</strong>.</li><li>Name it <code>feature/MMDDYYYY-initials</code>, for example <code>feature/03312026-ch</code>.</li><li>Click <strong>Create branch</strong>.</li></ol><h2 id="create-a-release-branch">Create a release branch</h2><p>If one doesn't already exist for today:</p><ol type="1"><li>Click the <strong>plus sign (+)</strong>, then <strong>New Branch</strong>.</li><li>Name it <code>release/MMDDYYYY</code>, for example <code>release/03312026</code>.</li><li>Click <strong>Create branch</strong>.</li></ol><h2 id="edit-a-file-and-commit">Edit a file and commit</h2><ol type="1"><li>Check the branch indicated in the drop-down. If it isn't the feature branch you created, open the drop-down and select it.</li><li>Branches apply to the whole repository, so GitLab moves you back to the parent folder. Click through the folders again and open the file you want.</li><li>Click <strong>Edit</strong>, then <strong>Edit single file</strong>.</li><li>Make your changes, then click <strong>Commit changes</strong>.</li><li>In the pop-up, confirm the commit is going to the <strong>feature</strong> branch, then click <strong>Commit changes</strong>.</li></ol><h2 id="merge-the-feature-branch-into-the-release-branch">Merge the feature branch into the release branch</h2><ol type="1"><li>After the commit succeeds, click <strong>Create merge request</strong>.</li><li>Check the <strong>target branch</strong>. If it isn't your release branch, click <strong>Change branches</strong>, open the drop-down under "Target branch", select the release branch, and click <strong>Compare branches and continue</strong>.</li><li>Add a comment describing your changes.</li><li>Optional: select a reviewer. This is a review of the code changes, not of the website.</li><li>Click <strong>Create merge request</strong>.</li><li>If you've made other changes on this feature branch before, check <strong>Squash commits</strong>. Otherwise just click <strong>Merge</strong>.</li><li>Wait for the "passed" message, then in the left navigation wait for the <strong>Merge requests</strong> count to return to 0.</li></ol><h2 id="push-to-staging">Push to staging</h2><ol type="1"><li>In the left navigation, go to <strong>Build → Pipelines</strong>.</li><li>Under your merge request, click the second-to-last arrow in the pipeline.</li><li>In the pop-up, click the <strong>play</strong> button next to the staging job.</li><li>A pause symbol (⏸) and a cancel option appear while it runs. You can use them to stop the process.</li><li>When the deployment finishes, the arrow turns into a checkmark.</li></ol><div class="callout tip"><p><span class="callout-title">💡 Tip</span></p><p>Hover over <strong>Pipelines</strong> in the navigation and click the pin icon to add it to your quick links.</p></div><h2 id="push-live">Push live</h2><p>Only do this after staging is checked and confirmed.</p><ol type="1"><li>Go to <strong>Build → Pipelines</strong>.</li><li>Click the last arrow in the list.</li><li>In the pop-up, click the <strong>play</strong> button.</li><li>When the push is complete, all arrows show checkmarks.</li></ol><p>After the live push, merge the release into <code>main</code> as described in the <a href="04-daily-workflow.html#reviewer-steps-release-and-merge-to-main">reviewer steps of the daily workflow</a>.</p><h2 id="test-files-that-only-go-to-staging">Test files that only go to staging</h2><p>Don't add test files to a normal branch. Use dedicated testing branches:</p><ul><li><code>feature/testing-initials</code></li><li><code>release/testing-initials</code></li></ul><p>For example, <code>feature/testing-ch</code> and <code>release/testing-ch</code>.</p><ol type="1"><li>Click the <strong>plus sign (+)</strong>.</li><li>If the file is already on your computer, click <strong>Upload file</strong>, then drop the file or click <strong>upload</strong> to find it.</li><li>Optional: add a message describing the file's purpose.</li><li>Double-check the branch name. Changes should always go to the <strong>feature</strong> branch.</li><li>Click <strong>Commit changes</strong>.</li></ol>
+
+<footer class="pager"><a class="prev" href="06-commands.html">&larr; 6. Command Reference</a></footer>
+</main>
+</div>
+</body>
+</html>
